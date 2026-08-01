@@ -1,0 +1,2 @@
+const projects=['Crawlspace Inspection Robot','Drone-Based Cable Cutting System','Interactive AI Toy Robot','Human–Machine Haptic Interface','Rocker-Bogie Mobile Platform']
+export default function Projects(){return <main className="container section"><h1>Projects</h1><p className="muted">Projects will be managed from Sanity CMS.</p><div className="grid">{projects.map(x=><div className="card" key={x}><h3>{x}</h3><p>Problem, solution, architecture, your role, technologies, media, and results.</p></div>)}</div></main>}

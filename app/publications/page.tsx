@@ -1,0 +1,1 @@
+export default function Publications(){return <main className="container section"><h1>Research & Publications</h1><div className="card"><h3>Effect of Virtual Mass and Time Delay on the Stability of Haptic Rendering</h3><p>Publication information, abstract, DOI, citation, PDF, and related project will be loaded from Sanity.</p></div></main>}

@@ -1,0 +1,1 @@
+export default function Contact(){return <main className="container section"><h1>Contact & Consultation</h1><div className="card"><p>Use this page for professional inquiries, research collaboration, and consultation meetings.</p><p><strong>Next step:</strong> Add your Google Calendar Appointment Schedule or Calendly link.</p></div></main>}
