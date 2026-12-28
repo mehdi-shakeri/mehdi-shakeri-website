@@ -1,9 +1,28 @@
+import { Bot, BrainCircuit, Cog, Hand } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import ContactBanner from "@/components/ContactBanner";
+import ProjectCard from "@/components/ProjectCard";
+import PublicationList from "@/components/PublicationList";
+import { awards, conferencePapers, journalPapers } from "@/lib/cv";
+import { findImage } from "@/lib/images";
+import { projects } from "@/lib/projects";
+
+const featured = projects.filter((project) => project.featured);
+
+const stats = [
+  { value: `${projects.length}`, label: "Documented projects" },
+  {
+    value: `${journalPapers.length + conferencePapers.length}`,
+    label: "Journal and conference papers",
+  },
+  { value: "550+", label: "Students advised and mentored" },
+  { value: "5th", label: "Nationwide in Iran's PhD entrance exam (2022)" },
+];
 
 const expertise = [
   {
-    icon: "🤖",
+    icon: <Bot size={42} strokeWidth={1.8} />,
     title: "Robotics",
     description:
       "Mobile robots, inspection platforms, drones, autonomous systems, and intelligent sensing.",
@@ -11,7 +30,7 @@ const expertise = [
     className: "expertise-card robotics-card",
   },
   {
-    icon: "🧠",
+    icon: <BrainCircuit size={42} strokeWidth={1.8} />,
     title: "Artificial Intelligence",
     description:
       "Computer vision, machine learning, sensor fusion, and AI-powered robotic systems.",
@@ -19,15 +38,15 @@ const expertise = [
     className: "expertise-card ai-card",
   },
   {
-    icon: "✋",
+    icon: <Hand size={42} strokeWidth={1.8} />,
     title: "Haptics",
     description:
-      "Force feedback, haptic rendering, teleoperation, transparency, and human–machine interaction.",
+      "Force feedback, teleoperation, transparency, and human–machine interaction.",
     href: "/projects?category=haptics",
     className: "expertise-card haptics-card",
   },
   {
-    icon: "⚙️",
+    icon: <Cog size={42} strokeWidth={1.8} />,
     title: "Dynamics & Control",
     description:
       "Dynamic modeling, stability analysis, motion control, and advanced control systems.",
@@ -42,7 +61,7 @@ export default function Home() {
       <section className="container home-hero">
         <div className="hero-content">
           <p className="muted hero-eyebrow">
-            Mehdi Shakeri • PhD Researcher • University of Regina
+            Mehdi Shakeri • PhD Researcher • University of Regina • Canada
           </p>
 
           <h1>Developing Intelligent Human–Machine Systems</h1>
@@ -58,11 +77,11 @@ export default function Home() {
 
           <div className="actions">
             <Link className="button" href="/projects">
-              Explore My Work
+              Explore Projects
             </Link>
 
             <Link className="button secondary" href="/contact">
-              Book a Meeting
+              Schedule a Meeting
             </Link>
           </div>
         </div>
@@ -96,6 +115,65 @@ export default function Home() {
           ))}
         </div>
       </section>
+
+      <section className="container stats-strip" aria-label="Highlights">
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <strong>{stat.value}</strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </section>
+
+      <section className="container page-section">
+        <div className="section-heading">
+          <h2 className="section-title">Selected Projects</h2>
+          <Link className="text-link" href="/projects">
+            View all {projects.length} projects →
+          </Link>
+        </div>
+        <div className="projects-grid">
+          {featured.map((project) => (
+            <ProjectCard
+              key={project.slug}
+              project={{
+                ...project,
+                src: findImage("projects", project.image ?? project.slug),
+              }}
+            />
+          ))}
+        </div>
+      </section>
+
+      <section className="container page-section">
+        <div className="section-heading">
+          <h2 className="section-title">Recent Publications</h2>
+          <Link className="text-link" href="/publications">
+            All publications →
+          </Link>
+        </div>
+        <PublicationList papers={journalPapers.slice(0, 3)} />
+      </section>
+
+      <section className="container page-section">
+        <div className="section-heading">
+          <h2 className="section-title">Honors & Awards</h2>
+          <Link className="text-link" href="/cv">
+            Full CV →
+          </Link>
+        </div>
+        <div className="card-grid">
+          {awards.slice(0, 4).map((award) => (
+            <div className="about-card" key={award.title}>
+              <p className="about-card-label">{award.year}</p>
+              <h3>{award.title}</h3>
+              <p>{award.detail}</p>
+            </div>
+          ))}
+        </div>
+      </section>
+
+      <ContactBanner />
     </main>
   );
 }
