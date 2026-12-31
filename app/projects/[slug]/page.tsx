@@ -73,7 +73,7 @@ export default async function ProjectPage({ params }: Props) {
       </section>
 
       <section
-        className={`container project-overview-panel${facts.length ? "" : " project-overview-single"}`}
+        className={`container project-overview-panel${facts.length && project.contributions.length ? "" : " project-overview-single"}`}
       >
         {facts.length > 0 && (
           <div className="project-overview-info">
@@ -85,15 +85,17 @@ export default async function ProjectPage({ params }: Props) {
             ))}
           </div>
         )}
-        <div className="project-contributions">
-          <p className="project-section-label">MY CONTRIBUTIONS</p>
-          <h2>Engineering Contributions</h2>
-          <ul>
-            {project.contributions.map((item) => (
-              <li key={item}>{item}</li>
-            ))}
-          </ul>
-        </div>
+        {project.contributions.length > 0 && (
+          <div className="project-contributions">
+            <p className="project-section-label">MY CONTRIBUTIONS</p>
+            <h2>Engineering Contributions</h2>
+            <ul>
+              {project.contributions.map((item) => (
+                <li key={item}>{item}</li>
+              ))}
+            </ul>
+          </div>
+        )}
       </section>
 
       <div className="container">

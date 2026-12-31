@@ -172,14 +172,15 @@ export const projects: Project[] = [
     location: "Isfahan, Iran",
     context: "M.Sc. research, Isfahan University of Technology",
     overview: [
+      "This research introduces a new process for designing the controller of a haptic device. The aim is to improve the device's transparency, and the stability boundary is investigated under various controllers.",
       "A haptic device lets a person feel a virtual environment through force. The central difficulty is keeping the interaction stable while making it feel transparent, so that the user senses the virtual object and not the device itself.",
       "For my M.Sc. thesis, Stability Analysis and Improvement of Performance Transparency of a Haptic Device, I built a one-degree-of-freedom haptic device driven by a Maxon motor as the experimental platform. Related work on virtual mass, time delay, and friction models has been published in journals and conferences.",
     ],
     contributions: [
       "Design and fabrication of the one-DOF device",
       "Experimental platform for thesis tests",
-      "Stability analysis",
-      "Improvement of performance transparency",
+      "New controller design process to improve transparency",
+      "Stability boundary analysis under various controllers",
     ],
     highlights: [
       { title: "Actuation", text: "Maxon RE35 motor." },
@@ -188,7 +189,57 @@ export const projects: Project[] = [
     ],
   },
   {
+    slug: "mobile-robot",
+    title: "Autonomous Mapping Mobile Robot",
+    category: "ROBOTICS • AUTONOMOUS SYSTEMS",
+    filters: ["robotics"],
+    imageContain: true,
+    description:
+      "A mobile robot that learns the map of its surroundings and chooses the best next destination to continue scanning autonomously.",
+    tags: ["Mobile Robotics", "ROS", "Mapping", "Autonomous Exploration"],
+    outcomes: [
+      "Builds a map of its environment",
+      "Chooses its own next destination to continue scanning",
+    ],
+    role: "Group project",
+    overview: [
+      "This mobile robot learns the map of the world around it and chooses the optimum destination to continue the autonomous scanning of the environment.",
+      "The Robot Operating System (ROS) framework is used as the software platform of the robot. The project was done as a group.",
+    ],
+    contributions: [],
+    highlights: [
+      { title: "Map", text: "Learn the map of the environment." },
+      { title: "Decide", text: "Choose the optimum next destination." },
+      { title: "Explore", text: "Continue scanning autonomously." },
+    ],
+  },
+  {
+    slug: "quadcopter-vision",
+    title: "Quadcopter Design & Image Processing",
+    category: "ROBOTICS • AERIAL SYSTEMS",
+    filters: ["robotics", "ai"],
+    imageContain: true,
+    description:
+      "Design and construction of a quadcopter, and image processing projects in Python with the DJI Tello.",
+    tags: ["Drone", "Image Processing", "Python", "DJI Tello"],
+    outcomes: [
+      "Designed and built a quadcopter",
+      "Completed image processing projects with the DJI Tello",
+    ],
+    overview: [
+      "This work has two parts. In the first, I designed and built a quadcopter.",
+      "In the second, I carried out image processing projects with the DJI Tello quadcopter, programmed in Python.",
+    ],
+    contributions: [
+      "Quadcopter design",
+      "Quadcopter construction",
+      "Image processing in Python",
+    ],
+  },
+  {
     slug: "catch-basin-robot",
+    image: "Catch Basin Inspection Robot",
+    imageContain: true,
     title: "Catch Basin Inspection Robot",
     category: "ROBOTICS • INDUSTRIAL INSPECTION",
     filters: ["robotics"],
@@ -233,6 +284,33 @@ export const projects: Project[] = [
     contributions: [
       "Multi-sensor data combination",
       "Classification system development",
+    ],
+  },
+  {
+    slug: "kuka-robot",
+    title: "KUKA Robot Commissioning & Impedance Control",
+    category: "ROBOTICS • CONTROL",
+    filters: ["robotics", "control"],
+    imageContain: true,
+    description:
+      "Installation and commissioning of a KUKA robot at ARMLab, followed by projects on desired trajectory and impedance control.",
+    tags: ["KUKA", "Impedance Control", "Trajectory", "Robotic Manipulation"],
+    outcomes: [
+      "Installed and commissioned the robot in the laboratory",
+      "Guided graduate students in completing their projects",
+    ],
+    role: "Installation, commissioning, research, and student guidance",
+    location: "Isfahan, Iran",
+    context: "Advanced Robotics and Mechatronics Laboratory (ARMLab)",
+    overview: [
+      "I installed and commissioned the KUKA robot at the Advanced Robotics and Mechatronics Laboratory (ARMLab).",
+      "I then carried out various projects on it, with desired trajectory and impedance control as the general topic, and guided graduate students in completing their own projects.",
+    ],
+    contributions: [
+      "Installation and commissioning",
+      "Desired trajectory projects",
+      "Impedance control projects",
+      "Guidance of graduate students",
     ],
   },
   {
@@ -319,11 +397,11 @@ export const projects: Project[] = [
   },
   {
     slug: "eye-chart",
-    title: "Eye Chart Device for Vision Testing",
+    title: "Snellen Eye Chart for Vision Testing",
     category: "MEDICAL DEVICE • PRODUCT DESIGN",
     filters: ["design"],
     description:
-      "An eye chart device for vision testing, built for Tabgah Company.",
+      "A Snellen eye chart device for vision testing, built for Tabgah Company.",
     tags: ["Medical Device", "Product Design", "Fabrication"],
     outcomes: ["Built for Tabgah Company"],
     period: "2022",
@@ -331,7 +409,7 @@ export const projects: Project[] = [
     location: "Tehran, Iran",
     context: "Built for Tabgah Company",
     overview: [
-      "An eye chart device used for vision testing. I designed and fabricated it for Tabgah Company in Tehran.",
+      "A Snellen eye chart device used for vision testing. I designed and fabricated it for Tabgah Company in Tehran.",
     ],
     contributions: ["Device design", "Fabrication"],
   },
@@ -342,7 +420,7 @@ export const projects: Project[] = [
     filters: ["design"],
     description:
       "Drilling guides for spinal surgery that assist surgeons and simplify surgical procedures.",
-    tags: ["Medical Device", "3D Printing", "Mechanical Design"],
+    tags: ["Medical Device", "3D Printing", "Mimics", "Mechanical Design"],
     outcomes: [
       "3D-printed prototype tested during surgery at Al-Zahra Hospital",
       "Developed under the supervision of Dr. Majid Rezvani",
@@ -352,13 +430,14 @@ export const projects: Project[] = [
     location: "Isfahan, Iran",
     context: "RAMiS Co. (start-up)",
     overview: [
-      "These guides assist surgeons when drilling during spinal surgery and are intended to simplify the procedure.",
-      "A 3D-printed prototype was engineered at the start-up RAMiS Co. and successfully tested during surgery at Al-Zahra Hospital under the supervision of Dr. Majid Rezvani.",
+      "These guides assist surgeons when drilling during spinal surgery and are intended to simplify the procedure. They were designed with Mimics software and made with 3D printers.",
+      "A 3D-printed prototype was engineered at the start-up RAMiS Co. and successfully tested during surgery at Al-Zahra Hospital under the supervision of Dr. Majid Rezvani, a neurosurgeon.",
     ],
     contributions: ["Guide design", "3D-printed prototyping", "Fabrication"],
   },
   {
     slug: "saffron-harvesting",
+    imageContain: true,
     title: "Saffron Harvesting Robot & Separator",
     category: "ROBOTICS • AGRICULTURE",
     filters: ["robotics", "design"],
@@ -374,8 +453,8 @@ export const projects: Project[] = [
     location: "Isfahan, Iran",
     context: "RAMiS Co. (start-up)",
     overview: [
-      "Harvesting saffron in the field is demanding manual work. The first device is a ride-on robot that the operator controls with the feet, which makes harvesting easier.",
-      "The second device separates the saffron stigmas from the harvested flowers.",
+      "Harvesting saffron in the field is demanding manual work. The first device is a ride-on robot with two working positions. The worker steers it with the feet, which leaves both hands free to pick the saffron.",
+      "The second device processes the harvested flowers and separates the saffron from the petals.",
     ],
     contributions: [
       "Harvesting robot design",
@@ -385,11 +464,11 @@ export const projects: Project[] = [
     highlights: [
       {
         title: "Harvesting robot",
-        text: "Ride-on platform controlled with the operator's feet.",
+        text: "Ride-on platform with two positions, steered with the worker's feet.",
       },
       {
         title: "Separator",
-        text: "Separates saffron stigmas from the flowers.",
+        text: "Separates the saffron from the petals.",
       },
     ],
   },

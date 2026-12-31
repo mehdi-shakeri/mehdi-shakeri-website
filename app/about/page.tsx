@@ -1,4 +1,6 @@
+import { CalendarDays } from "lucide-react";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { interests, skills } from "@/lib/cv";
 
@@ -11,7 +13,8 @@ export const metadata: Metadata = {
 export default function AboutPage() {
   return (
     <main>
-      <section className="container about-hero">
+      <section className="container about-hero about-hero-photo">
+        <div>
         <p className="about-eyebrow">About Me</p>
 
         <h1>Turning Ideas into Working Robotic Systems</h1>
@@ -46,6 +49,18 @@ export default function AboutPage() {
             developing their ideas, solving engineering challenges, and moving
             toward practical implementation.
           </p>
+        </div>
+        </div>
+
+        <div className="hero-photo-card">
+          <Image
+            src="/images/mehdi.jpg"
+            alt="Mehdi Shakeri"
+            width={520}
+            height={620}
+            priority
+            className="profile-photo"
+          />
         </div>
       </section>
 
@@ -87,7 +102,8 @@ export default function AboutPage() {
               Explore Projects
             </Link>
 
-            <Link className="button secondary" href="/contact">
+            <Link className="button meeting" href="/contact">
+              <CalendarDays size={22} aria-hidden="true" />
               Schedule a Meeting
             </Link>
           </div>

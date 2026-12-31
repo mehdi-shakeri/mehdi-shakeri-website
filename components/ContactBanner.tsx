@@ -1,3 +1,4 @@
+import { CalendarDays } from "lucide-react";
 import Link from "next/link";
 import { meetingHref } from "@/lib/site";
 
@@ -12,7 +13,8 @@ export default function ContactBanner() {
           technical consulting in robotics, AI, haptics, dynamics, and control.
         </p>
         <div className="about-actions">
-          <a className="button" href={meetingHref}>
+          <a className="button meeting" href={meetingHref}>
+            <CalendarDays size={22} aria-hidden="true" />
             Schedule a Meeting
           </a>
           <Link className="button secondary" href="/contact">

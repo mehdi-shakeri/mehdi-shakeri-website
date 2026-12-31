@@ -1,5 +1,4 @@
-import { Bot, BrainCircuit, Cog, Hand } from "lucide-react";
-import Image from "next/image";
+import { Bot, BrainCircuit, CalendarDays, Cog, Hand } from "lucide-react";
 import Link from "next/link";
 import ContactBanner from "@/components/ContactBanner";
 import ProjectCard from "@/components/ProjectCard";
@@ -58,7 +57,7 @@ const expertise = [
 export default function Home() {
   return (
     <main>
-      <section className="container home-hero">
+      <section className="container home-hero home-hero-single">
         <div className="hero-content">
           <p className="muted hero-eyebrow">
             Mehdi Shakeri • PhD Researcher • University of Regina • Canada
@@ -80,22 +79,26 @@ export default function Home() {
               Explore Projects
             </Link>
 
-            <Link className="button secondary" href="/contact">
+            <Link className="button meeting" href="/contact">
+              <CalendarDays size={22} aria-hidden="true" />
               Schedule a Meeting
             </Link>
           </div>
+
+          <p className="student-link">
+            Are you my student?{" "}
+            <Link className="text-link" href="/students">
+              Book a student meeting →
+            </Link>
+          </p>
+          <p className="student-link">
+            Want to work with me?{" "}
+            <Link className="text-link" href="/join">
+              Send your resume →
+            </Link>
+          </p>
         </div>
 
-        <div className="hero-photo-card">
-          <Image
-            src="/images/mehdi.jpg"
-            alt="Mehdi Shakeri"
-            width={520}
-            height={620}
-            priority
-            className="profile-photo"
-          />
-        </div>
       </section>
 
       <section className="container expertise-section">

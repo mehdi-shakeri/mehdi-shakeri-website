@@ -17,6 +17,8 @@ export default function Footer() {
           <Link href="/projects">Projects</Link>
           <Link href="/publications">Publications</Link>
           <Link href="/cv">CV</Link>
+          <Link href="/students">Student</Link>
+          <Link href="/join">Work With Me</Link>
           <Link href="/contact">Contact</Link>
           <a href={`mailto:${site.email}`}>Email</a>
           <a href={site.linkedin} target="_blank" rel="noreferrer">

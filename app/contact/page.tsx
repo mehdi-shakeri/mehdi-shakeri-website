@@ -29,7 +29,8 @@ export default function ContactPage() {
               ? "Choose a time that works for you."
               : "Email me your topic and a few times that work for you."}
           </p>
-          <a className="button" href={meetingHref}>
+          <a className="button meeting" href={meetingHref}>
+            <CalendarDays size={22} aria-hidden="true" />
             {site.bookingUrl ? "Choose a Time" : "Request a Meeting"}
           </a>
         </div>

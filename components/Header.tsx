@@ -11,7 +11,7 @@ const navigationItems = [
     href: "/projects",
   },
   {
-    label: "Research & Publications",
+    label: "Publications",
     href: "/publications",
   },
   {
@@ -25,6 +25,10 @@ const navigationItems = [
   {
     label: "CV",
     href: "/cv",
+  },
+  {
+    label: "Work With Me",
+    href: "/join",
   },
 ];
 
@@ -48,8 +52,8 @@ export default function Header() {
             </Link>
           ))}
 
-          <Link className="header-meeting-button" href="/contact">
-            Book a Meeting
+          <Link className="header-meeting-button" href="/students">
+            Student
           </Link>
 
           <Link className="navigation-link" href="/contact">
@@ -58,7 +62,11 @@ export default function Header() {
         </nav>
 
         <MobileMenu
-          items={[...navigationItems, { label: "Contact", href: "/contact" }]}
+          items={[
+            { label: "Student", href: "/students" },
+            ...navigationItems,
+            { label: "Contact", href: "/contact" },
+          ]}
         />
       </div>
     </header>
